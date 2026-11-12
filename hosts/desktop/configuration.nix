@@ -126,6 +126,16 @@
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
 
+  services.tailscale = {
+    enable = true;
+    openFirewall = true;
+  };
+
+  # Allow the laptop to connect using its existing SSH key.
+  users.users.raphael.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFA6wfgk0XfDD9EIyBCbzkW0Hl44wVH3iyEdCeRKmP2U raphael@nixos"
+  ];
+
   # Open ports in the firewall.
   networking.firewall.allowedTCPPorts = [
     1883
