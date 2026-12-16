@@ -13,7 +13,7 @@ hl.monitor({
 hl.monitor({
     output = "DP-1",
     mode = "preferred",
-    position = "auto-left",
+    position = "0x0",
     scale = 1,
 })
 hl.monitor({
@@ -30,12 +30,24 @@ hl.monitor({
     scale = 1,
 })
 
+-- Use DisplayPort as the main display and start workspace 1 there.
+hl.workspace_rule({
+    workspace = "1",
+    monitor = "DP-1",
+    default = true,
+})
+
 hl.on("hyprland.start", function()
+    -- Xwayland has a separate primary-output flag from Hyprland's focus.
+    hl.exec_cmd("xrandr --query | grep -q '^DP-1 connected' && xrandr --output DP-1 --primary")
     hl.exec_cmd("waybar")
     hl.exec_cmd("awww-daemon")
 end)
 
 hl.config({
+    cursor = {
+        default_monitor = "DP-1",
+    },
     general = {
         gaps_in = 5,
         gaps_out = 5,

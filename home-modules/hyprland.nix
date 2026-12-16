@@ -1,6 +1,8 @@
 { config, pkgs, ... }:
 
 {
+  home.packages = [ pkgs.xrandr ];
+
   wayland.windowManager.hyprland = {
     enable = true;
     configType = "lua";
