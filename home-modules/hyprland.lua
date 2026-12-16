@@ -16,6 +16,12 @@ hl.monitor({
     position = "auto-left",
     scale = 1,
 })
+hl.monitor({
+    output = "DP-2",
+    mode = "preferred",
+    position = "auto-up",
+    scale = 1.25,
+})
 
 hl.monitor({
     output = "HDMI-A-1",
@@ -101,8 +107,11 @@ hl.bind(mod .. " + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
 hl.bind(mod .. " + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
 hl.bind(mod .. " + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
 
-hl.bind(mod .. " + SHIFT + comma", hl.dsp.workspace.move({ monitor = "left" }))
-hl.bind(mod .. " + SHIFT + period", hl.dsp.workspace.move({ monitor = "right" }))
+-- Move the current workspace to the monitor in the given direction.
+hl.bind(mod .. " + CTRL + H", hl.dsp.workspace.move({ monitor = "left" }))
+hl.bind(mod .. " + CTRL + J", hl.dsp.workspace.move({ monitor = "down" }))
+hl.bind(mod .. " + CTRL + K", hl.dsp.workspace.move({ monitor = "up" }))
+hl.bind(mod .. " + CTRL + L", hl.dsp.workspace.move({ monitor = "right" }))
 
 for workspace = 1, 9 do
     local keycode = "code:1" .. (workspace - 1)
